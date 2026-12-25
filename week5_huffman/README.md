@@ -1,8 +1,10 @@
 # 信息论实践工具箱
 
-第 5 周实现了一个按 Unicode 字符统计频率、构造码表并验证无损还原的哈夫曼编码器。核心程序只依赖 Python 标准库。以下命令在仓库根目录运行，测试环境为 Windows、Python 3.14.4。
+第 5 周实现了一个按 Unicode 字符统计频率、构造码表并验证无损还原的哈夫曼编码器。核心程序只依赖 Python 标准库。测试环境为 Windows、Python 3.14.4。
 
 ## 运行示例
+
+在仓库根目录执行 `cd week5_huffman`，再选择以下命令。
 
 ```bash
 python -m huffman --table
@@ -62,12 +64,14 @@ python -m pytest --html=report.html --self-contained-html
 
 ## 项目结构
 
+下表中的路径相对于 `week5_huffman` 目录。
+
 | 路径 | 内容 |
 | --- | --- |
 | `huffman/huffman.py` | 建树、编码、解码与统计函数 |
 | `huffman/__main__.py` | 命令行入口 |
 | `tests/` | 编解码与统计测试 |
 | `examples/medical.txt` | 第 2 周报告节选，两段间保留一个换行 |
-| `week5_huffman/` | 第 5 章上半、AI 协作记录和测试截图 |
-| `week2_entropy/`、`week3_capacity/`、`week4_kaggle/` | 前几周的熵实验、信道演示和特征选择实验。第 4 周原始数据需自行从 Kaggle 获取 |
+| `./` | 第 5 章上半、AI 协作记录和测试截图 |
+| `../week2_entropy/`、`../week3_capacity/`、`../week4_kaggle/` | 前几周的熵实验、信道演示和特征选择实验。第 4 周原始数据需自行从 Kaggle 获取 |
 
