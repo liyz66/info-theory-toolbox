@@ -39,3 +39,46 @@ def _walk(root):
             stack.extend([(right, prefix + "1"), (left, prefix + "0")])
     return code
 
+def _trie(code):
+    """构造解码树。在插入时拒绝重复码字和任一方向的前缀冲突。"""
+    root = {}
+    for ch, word in code.items():
+        if not isinstance(ch, str) or len(ch) != 1:
+            raise ValueError("符号必须为单个字符")
+        if not isinstance(word, str) or not word or set(word) - {"0", "1"}:
+            raise ValueError("码字应为非空二进制串")
+        node = root
+        for bit in word:
+            if "char" in node:
+                raise ValueError("已有短码是新码字的前缀")
+            node = node.setdefault(bit, {})
+        if node:
+            raise ValueError("码字重复或新码字是已有长码的前缀")
+        node["char"] = ch
+    return root
+
+
+def encode(text, code):
+    """把字符替换为对应码字。未知字符不能跳过。"""
+    _trie(code)
+    try:
+        return "".join(code[ch] for ch in text)
+    except KeyError as exc:
+        raise ValueError(f"码表中没有字符 {exc.args[0]!r}") from exc
+
+
+def decode(bits, code):
+    """逐位走树，每到叶节点输出一个字符并回到根节点。"""
+    root = node = _trie(code)
+    chars = []
+    for pos, bit in enumerate(bits, 1):
+        if bit not in ("0", "1") or bit not in node:
+            raise ValueError(f"第 {pos} 位无效或无匹配路径")
+        node = node[bit]
+        if "char" in node:
+            chars.append(node["char"])
+            node = root
+    if node is not root:
+        raise ValueError("位串在码字中途结束")
+    return "".join(chars)
+
