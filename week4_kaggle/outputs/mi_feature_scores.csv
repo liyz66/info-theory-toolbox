@@ -1,0 +1,9 @@
+feature,mi_score,rank
+Sex,0.15087,1
+Fare,0.129891,2
+Pclass,0.058107,3
+CabinDeck,0.055122,4
+Age,0.029362,5
+SibSp,0.023197,6
+Embarked,0.016668,7
+Parch,0.016366,8

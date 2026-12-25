@@ -1,0 +1,2 @@
+model,cv_mean_accuracy,cv_std_accuracy,random_state
+逻辑回归基线（8 个候选变量）,0.802467,0.028495,42
