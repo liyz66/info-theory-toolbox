@@ -82,3 +82,19 @@ def decode(bits, code):
         raise ValueError("位串在码字中途结束")
     return "".join(chars)
 
+def read_text(path):
+    """读取 UTF-8 文本；不折叠 CRLF，不删除空格或行末换行。"""
+    with Path(path).open(encoding="utf-8", newline="") as file:
+        text = file.read()
+    return text, Counter(text)
+
+
+def statistics(freq, code):
+    """返回熵、平均码长和效率。空集的效率记为 None。"""
+    total = sum(freq.values())
+    if not total:
+        return 0.0, 0.0, None
+    entropy = -sum((n/total) * log2(n/total) for n in freq.values())
+    length = sum(n * len(code[ch]) for ch, n in freq.items()) / total
+    return abs(entropy), length, entropy / length if entropy else 0.0
+
